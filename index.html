@@ -1,221 +1,238 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Happy New Year 2027 ✨</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      min-height: 100vh;
-      font-family: 'Segoe UI', system-ui, sans-serif;
-      background: radial-gradient(circle at top, #1b1145, #09061a 70%);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      overflow-x: hidden;
-    }
-    canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 0;
-    }
-    .card {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 420px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 215, 0, 0.35);
-      border-radius: 24px;
-      padding: 32px 24px;
-      text-align: center;
-      backdrop-filter: blur(12px);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-    }
-    .badge {
-      display: inline-block;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(255, 215, 0, 0.15);
-      color: #ffd700;
-      font-size: 12px;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      margin-bottom: 14px;
-    }
-    h1 {
-      font-size: 2.2rem;
-      line-height: 1.2;
-      background: linear-gradient(90deg, #ffe066, #ff9f43, #ff6b81);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 10px;
-    }
-    .year {
-      font-size: 3.4rem;
-      font-weight: 800;
-      color: #ffd700;
-      text-shadow: 0 0 25px rgba(255, 215, 0, 0.65);
-      margin-bottom: 14px;
-      letter-spacing: 3px;
-    }
-    .msg {
-      font-size: 1rem;
-      line-height: 1.6;
-      color: #e6e2ff;
-      margin-bottom: 22px;
-    }
-    .name-highlight {
-      color: #ffe066;
-      font-weight: 700;
-      font-size: 1.25rem;
-      display: block;
-      margin-bottom: 8px;
-    }
-    .input-box {
-      display: flex;
-      gap: 8px;
-      margin-top: 10px;
-    }
-    input {
-      flex: 1;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(0, 0, 0, 0.35);
-      color: #fff;
-      font-size: 14px;
-      outline: none;
-    }
-    input:focus { border-color: #ffd700; }
-    button {
-      padding: 12px 18px;
-      border-radius: 12px;
-      border: none;
-      background: linear-gradient(135deg, #ffd700, #ff8c00);
-      color: #1a1033;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.15s ease;
-    }
-    button:active { transform: scale(0.95); }
-    .share-btn {
-      width: 100%;
-      margin-top: 14px;
-      background: linear-gradient(135deg, #25d366, #128c7e);
-      color: #fff;
-    }
-    footer {
-      margin-top: 20px;
-      font-size: 12px;
-      color: rgba(255, 255, 255, 0.55);
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Happy New Year 2027 — Shahi Lifafa ✨</title>
+<style>
+:root{--gold:#f5c96a;--gold2:#fde9a9;--rose:#ff5d8f;--cream:#fff6e5}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-system,sans-serif;background:radial-gradient(circle at 50% 30%,#3a0f2a,#1a0715 55%,#0c040b);color:var(--cream)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.top{position:fixed;top:12px;left:12px;right:12px;z-index:40;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
+.top button,.ghost{pointer-events:auto;border:1px solid rgba(245,201,106,.5);background:rgba(26,7,21,.75);color:var(--gold2);border-radius:999px;padding:9px 15px;font-size:13px;font-weight:600;cursor:pointer}
+.gold{border:none;background:linear-gradient(135deg,#ffe29f,#f0b649,#c9861f);color:#2b0b12;font-weight:700;font-size:15px;padding:12px 22px;border-radius:999px;cursor:pointer;box-shadow:0 8px 24px rgba(240,182,73,.35)}
+.wa{border:none;background:linear-gradient(135deg,#25d366,#128c7e);color:#fff;font-weight:700;font-size:14px;padding:11px 18px;border-radius:999px;cursor:pointer}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:12px}
+.stage{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:62px 16px 36px;opacity:0;visibility:hidden;transform:scale(.96);transition:.55s ease;overflow-y:auto;text-align:center}
+.stage.active{opacity:1;visibility:visible;transform:scale(1)}
+.badge{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);padding:4px 12px;border-radius:999px;border:1px solid rgba(245,201,106,.4);margin-bottom:8px}
+h1,h2{margin:0 0 8px;color:var(--gold2);font-family:Georgia,serif}
+.sub{font-size:14px;color:#e2c8b0;max-width:360px;margin:0 0 14px;line-height:1.45}
+.env-wrap{perspective:1000px;cursor:pointer;margin:6px 0 14px}
+.env{position:relative;width:min(320px,86vw);height:210px;border-radius:14px;background:linear-gradient(145deg,#9a163b,#5e0b22);box-shadow:0 22px 50px rgba(0,0,0,.6),0 0 0 2px rgba(245,201,106,.65)}
+.flap{position:absolute;top:0;left:0;width:100%;height:60%;transform-origin:top;transition:transform .7s;z-index:5}
+.flap svg{width:100%;height:100%;display:block}
+.seal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:radial-gradient(circle,#ffe699,#d99a2c);display:flex;align-items:center;justify-content:center;font-size:22px;z-index:7;box-shadow:0 6px 18px rgba(0,0,0,.5);transition:.35s}
+.nameplate{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:86%;z-index:6;pointer-events:none}
+.to-lbl{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2)}
+.r-name{font-family:Georgia,serif;font-style:italic;font-size:28px;color:#fff2be;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 12px rgba(245,201,106,.5)}
+.env.open .flap{transform:rotateX(175deg);z-index:1}
+.env.open .seal{opacity:0;transform:translate(-50%,-50%) scale(.3)}
+.qbox{width:min(330px,88vw);display:flex;flex-direction:column;gap:8px;margin:4px 0 8px;padding:12px;border-radius:14px;background:rgba(26,7,21,.78);border:1px solid rgba(245,201,106,.45)}
+.qbox.hide{display:none}
+input,textarea{width:100%;border-radius:10px;border:1px solid rgba(245,201,106,.4);background:rgba(12,4,11,.85);color:#fff6e5;padding:10px 12px;font-size:14px;outline:none;font-family:inherit}
+textarea{min-height:76px;resize:vertical}
+.door-box{position:relative;width:min(330px,88vw);height:350px;border-radius:20px 20px 12px 12px;border:3px solid var(--gold);background:#14050e;perspective:1200px;overflow:hidden;box-shadow:0 20px 55px rgba(0,0,0,.7)}
+.inside{position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,#ffdfb0,#c96f2d 32%,#4b1228 75%,#1d0614);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}
+.door{position:absolute;top:0;width:50%;height:100%;background:linear-gradient(135deg,#5d0d27,#320514);z-index:3;transition:transform 1.1s cubic-bezier(.22,1,.36,1);display:flex;align-items:center;backface-visibility:hidden}
+.dl{left:0;transform-origin:left;border-right:2px solid var(--gold);justify-content:flex-end}
+.dr{right:0;transform-origin:right;border-left:2px solid var(--gold);justify-content:flex-start}
+.knob{width:14px;height:14px;border-radius:50%;margin:0 10px;background:var(--gold)}
+.door-box.open .dl{transform:rotateY(-108deg)}
+.door-box.open .dr{transform:rotateY(108deg)}
+.door-box.open .hoverlay{opacity:0;pointer-events:none}
+.hoverlay{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;transition:.4s}
+.hsvg{position:absolute;width:78%;height:78%;pointer-events:none}
+.hpath{fill:rgba(255,93,143,.08);stroke:rgba(255,195,128,.8);stroke-width:3.5;stroke-dasharray:8 8;animation:df 2s linear infinite}
+@keyframes df{to{stroke-dashoffset:-32}}
+#hc{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.bar{width:min(250px,78vw);height:8px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#ff5d8f,#f5c96a);transition:.15s}
+.bcard{width:min(340px,90vw);padding:22px 18px;border-radius:20px;background:rgba(48,10,30,.92);border:2px solid rgba(245,201,106,.55)}
+.ring-wrap{position:relative;width:156px;height:156px;margin:6px auto 12px;display:flex;align-items:center;justify-content:center}
+.rsvg{position:absolute;inset:0;transform:rotate(-90deg)}
+.flame{width:28px;height:48px;border-radius:50%/65% 65% 35% 35%;background:radial-gradient(circle at 50% 72%,#fff8c4,#ffbd38 45%,#ff5a1f 85%,transparent);box-shadow:0 0 24px rgba(255,174,43,.85);transform-origin:center bottom;margin-bottom:2px;transition:.08s}
+.diya{width:70px;height:24px;background:linear-gradient(180deg,#e7a948,#8f4e11);border-radius:6px 6px 32px 32px;border-top:2px solid #ffe6a1}
+.rcard{width:min(390px,92vw);padding:26px 20px;border-radius:24px;background:linear-gradient(160deg,rgba(84,14,42,.95),rgba(28,7,22,.96));border:2px solid var(--gold);box-shadow:0 22px 60px rgba(0,0,0,.7)}
+.yr{font-family:Georgia,serif;font-size:54px;font-weight:700;color:var(--gold);line-height:1;margin:6px 0}
+.rmsg{font-size:15px;line-height:1.65;white-space:pre-line;margin:10px 0 12px}
+.chain{margin-top:14px;padding:12px;border-radius:14px;background:rgba(245,201,106,.1);border:1px dashed rgba(245,201,106,.55)}
+.chain p{margin:0 0 8px;font-size:12.5px;color:var(--gold2)}
+.modal-bg{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:16px}
+.modal-bg.open{display:flex}
+.modal{width:min(400px,100%);max-height:90vh;overflow-y:auto;background:#24091b;border:1.5px solid var(--gold);border-radius:20px;padding:18px;text-align:left}
+.modal label{display:block;font-size:12px;color:var(--gold);margin:10px 0 4px;font-weight:600}
+.lbox{margin-top:10px;padding:9px;border-radius:10px;background:rgba(245,201,106,.1);font-size:12px;word-break:break-all;color:var(--gold2);display:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:90;background:#1a0715;border:1px solid var(--gold);color:var(--gold2);padding:9px 16px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:.25s}
+.toast.show{opacity:1}
+</style>
 </head>
 <body>
-  <canvas id="fw"></canvas>
+<canvas id="fx"></canvas>
+<div class="top">
+  <button id="sndBtn">🔊 Sound</button>
+  <button id="openModalBtn">💌 Apna Link Banao</button>
+</div>
 
-  <div class="card">
-    <div class="badge">✨ Special Greeting ✨</div>
-    <h1>Happy New Year</h1>
-    <div class="year">2027</div>
-
-    <div class="msg">
-      <span class="name-highlight" id="greetName">Dear Friend</span>
-      Naya saal aapke aur aapke parivar ke liye dher saari khushiyan, acchi sehat aur kamyabi lekar aaye!
+<!-- Stage 1: Envelope -->
+<section id="s1" class="stage active">
+  <div class="badge">✨ New Year 2027 Surprise</div>
+  <h1>Aapke Liye Ek Shahi Lifafa</h1>
+  <p class="sub" id="envFrom">Is lifafe ke andar ek khaas naye saal ka message chhupa hai!</p>
+  <div class="env-wrap" id="envTrigger">
+    <div class="env" id="envEl">
+      <div class="flap"><svg viewBox="0 0 320 126" preserveAspectRatio="none"><polygon points="0,0 320,0 160,122" fill="#8b1335" stroke="#f5c96a" stroke-width="2.5"/></svg></div>
+      <div class="seal">❤️</div>
+      <div class="nameplate"><div class="to-lbl">Khaas Paigaam • For</div><div class="r-name" id="envName">Mere Khaas Dost</div></div>
     </div>
-
-    <div class="input-box">
-      <input type="text" id="nameInput" placeholder="Apna naam likhein..." maxlength="25" />
-      <button onclick="updateName()">Show</button>
-    </div>
-
-    <button class="share-btn" onclick="shareWhatsApp()">WhatsApp par Share karein 📲</button>
-
-    <footer>Made with ❤️ for 2027</footer>
   </div>
+  <div class="qbox" id="qbox">
+    <input id="qTo" placeholder="✍️ Jisko bhejna hai unka naam likho..." maxlength="36">
+    <input id="qFrom" placeholder="Aapka naam (optional, jaise: Manish)" maxlength="36">
+  </div>
+  <div class="row">
+    <button class="gold" id="openEnvBtn">✉️ Lifafa Kholo</button>
+    <button class="ghost" id="qMakeBtn">💌 Link Banao & Bhejo</button>
+  </div>
+</section>
 
-  <script>
-    // URL se naam read karna (?n=Naam)
-    const params = new URLSearchParams(window.location.search);
-    const savedName = params.get('n');
-    if (savedName) {
-      document.getElementById('greetName').textContent = 'Happy New Year, ' + savedName + '! 🎉';
-    }
+<!-- Stage 2: Draw Heart to Open Door -->
+<section id="s2" class="stage">
+  <div class="badge">Step 1 • Dil Banao</div>
+  <h2 id="doorTitle">Darvaza Kholne Ke Liye Dil Banao</h2>
+  <p class="sub">Apni ungli (ya mouse) se chamakte outline par ek ❤️ dil banao!</p>
+  <div class="door-box" id="doorBox">
+    <div class="inside"><div style="font-size:48px">🪔</div><p style="font-size:18px;margin:8px 0 0">Waah! Darvaza khul gaya...<br>Ab ek aur jaadu baaqi hai!</p></div>
+    <div class="door dl"><div class="knob"></div></div>
+    <div class="door dr"><div class="knob"></div></div>
+    <div class="hoverlay">
+      <svg class="hsvg" viewBox="0 0 200 200"><path class="hpath" d="M100 172 C96 168,26 122,26 70 C26 38,52 18,78 18 C92 18,100 32,100 36 C100 32,108 18,122 18 C148 18,174 38,174 70 C174 122,104 168,100 172 Z"/></svg>
+      <canvas id="hc"></canvas>
+    </div>
+  </div>
+  <div class="bar"><i id="hbar"></i></div>
+  <div id="hstatus" class="sub" style="margin:8px 0 4px;color:var(--gold2)">Ungli se ❤️ dil ki outline follow karein</div>
+  <div class="row">
+    <button class="ghost" id="clrBtn">↺ Dobara</button>
+    <button class="ghost" id="skipBtn">Skip</button>
+  </div>
+</section>
 
-    function updateName() {
-      const val = document.getElementById('nameInput').value.trim();
-      if (!val) return;
-      document.getElementById('greetName').textContent = 'Happy New Year, ' + val + '! 🎉';
-      const newUrl = window.location.pathname + '?n=' + encodeURIComponent(val);
-      window.history.replaceState({}, '', newUrl);
-      launchBurst(canvas.width / 2, canvas.height / 3);
-    }
+<!-- Stage 3: Blow Air -->
+<section id="s3" class="stage">
+  <div class="badge">Step 2 • Phoonk Maaro</div>
+  <h2 id="blowTitle">Ab Ek Phoonk Maaro 💨</h2>
+  <p class="sub">Mic par phoonk maaro ya Hold button dabaye rakho — diya bujhte hi message khulega!</p>
+  <div class="bcard">
+    <div class="ring-wrap">
+      <svg class="rsvg" viewBox="0 0 156 156"><circle cx="78" cy="78" r="68" fill="none" stroke="rgba(245,201,106,.2)" stroke-width="10"/><circle id="bring" cx="78" cy="78" r="68" fill="none" stroke="#f5c96a" stroke-width="10" stroke-linecap="round" stroke-dasharray="427.26" stroke-dashoffset="427.26"/></svg>
+      <div style="display:flex;flex-direction:column;align-items:center"><div class="flame" id="flame"></div><div class="diya"></div></div>
+    </div>
+    <div id="bpct" style="font-size:22px;font-weight:700;color:var(--gold2)">0%</div>
+    <p id="bhint" class="sub" style="margin:6px 0 10px">Mic on karke phoonk maaro ya neeche wala button dabaye rakho!</p>
+    <div class="row">
+      <button class="gold" id="micBtn">🎙️ Mic Se Phoonko</button>
+      <button class="ghost" id="holdBtn" style="touch-action:none;user-select:none">💨 Hold Karke Phoonko</button>
+    </div>
+  </div>
+</section>
 
-    function shareWhatsApp() {
-      const name = document.getElementById('nameInput').value.trim() || savedName || 'Dost';
-      const url = window.location.origin + window.location.pathname + '?n=' + encodeURIComponent(name);
-      const text = `✨ *${name}* ne aapke liye ek special *New Year 2027* surprise bheja hai! Neeche click karke dekhein:\n${url}`;
-      window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
-    }
+<!-- Stage 4: Final Reveal -->
+<section id="s4" class="stage">
+  <div class="rcard">
+    <div class="badge">🎉 Naya Saal Mubarak</div>
+    <h2 style="font-size:32px;margin:2px 0">Happy New Year</h2>
+    <div class="yr">2027</div>
+    <div id="rTo" style="color:#ff9cb8;font-weight:700;font-size:17px"></div>
+    <div id="rMsg" class="rmsg"></div>
+    <div id="rFrom" style="color:var(--gold);font-style:italic"></div>
+    <div class="chain">
+      <p>✨ Ab aap bhi apne doston ke naam ka aisa hi Shahi Lifafa banakar bhej sakte hain!</p>
+      <button class="gold" id="fwdBtn" style="width:100%">💌 Apna Bana Kar Dusre Ko Bhejo</button>
+    </div>
+    <div class="row"><button class="ghost" id="replayBtn">🔁 Phir Se Dekho</button></div>
+  </div>
+</section>
 
-    // Simple Fireworks Animation
-    const canvas = document.getElementById('fw');
-    const ctx = canvas.getContext('2d');
-    let particles = [];
+<!-- Creator Modal -->
+<div class="modal-bg" id="mbg">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="font-size:19px">💌 Apna Lifafa Banao</h2><button class="ghost" id="closeModalBtn" style="padding:5px 11px">×</button></div>
+    <div id="chainNote" style="display:none;font-size:12px;color:#ffb8cc;background:rgba(255,93,143,.15);padding:7px 10px;border-radius:10px;margin:8px 0"></div>
+    <label>Kisko Bhejna Hai? (Unka Naam)</label>
+    <input id="mTo" placeholder="Jaise: Rahul, Priya, Didi..." maxlength="36">
+    <label>Aapka Naam (Optional)</label>
+    <input id="mFrom" placeholder="Jaise: Manish" maxlength="36">
+    <label>Happy New Year Message</label>
+    <textarea id="mMsg" maxlength="300"></textarea>
+    <div class="row" style="justify-content:flex-start">
+      <button class="gold" id="genBtn">✨ Link Banao & Copy</button>
+      <button class="wa" id="waBtn">WhatsApp Par Bhejo</button>
+    </div>
+    <div class="lbox" id="lbox"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
 
-    function resize() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resize);
-    resize();
+<script>
+(()=>{
+const DEF="Naya saal 2027 aapki zindagi mein khushiyan, sehat aur kamyabi lekar aaye!\nHamesha muskurate raho! ✨🎉";
+const p=new URLSearchParams(location.search);
+let st={to:(p.get('name')||'').trim()||'Mere Khaas Dost',from:(p.get('from')||'').trim(),msg:(p.get('msg')||'').trim()||DEF,snd:true,unlocked:false,bp:0,done:false,mic:null,hold:null};
+const $=id=>document.getElementById(id),toast=m=>{$('toast').textContent=m;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2400)};
+let ac=null;const beep=(f,d=.2,t='sine',g=.06,dl=0)=>{if(!st.snd)return;ac=ac||new(AudioContext||webkitAudioContext);if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),gn=ac.createGain(),n=ac.currentTime+dl;o.type=t;o.frequency.setValueAtTime(f,n);gn.gain.setValueAtTime(.001,n);gn.gain.exponentialRampToValueAtTime(g,n+.02);gn.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(gn);gn.connect(ac.destination);o.start(n);o.stop(n+d+.03)};
+$('sndBtn').onclick=()=>{st.snd=!st.snd;$('sndBtn').textContent=st.snd?'🔊 Sound':'🔇 Muted'};
 
-    function launchBurst(x, y) {
-      const colors = ['#ffd700', '#ff6b81', '#70a1ff', '#7bed9f', '#ffa502', '#ffffff'];
-      for (let i = 0; i < 40; i++) {
-        const angle = (Math.PI * 2 * i) / 40;
-        const speed = Math.random() * 4 + 1.5;
-        particles.push({
-          x, y,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
-          alpha: 1,
-          color: colors[Math.floor(Math.random() * colors.length)]
-        });
-      }
-    }
+function applyText(){
+  const custom=st.to&&st.to!=='Mere Khaas Dost';
+  document.title=custom?`${st.to} Ke Liye — Happy New Year 2027 ✨`:'Happy New Year 2027 — Shahi Lifafa ✨';
+  $('envName').textContent=st.to;
+  $('envFrom').textContent=st.from?`Bhejne wale: ${st.from} 💝`:'Is lifafe ke andar ek khaas naye saal ka message chhupa hai!';
+  $('doorTitle').textContent=custom?`${st.to}, Dil Banao! ❤️`:'Darvaza Kholne Ke Liye Dil Banao';
+  $('blowTitle').textContent=custom?`Ab Ek Phoonk Maaro, ${st.to} 💨`:'Ab Ek Phoonk Maaro 💨';
+  $('rTo').textContent=`${st.to} Ke Naam ❤️`;
+  $('rMsg').textContent=st.msg;
+  $('rFrom').textContent=st.from?`— Dil se, ${st.from}`:'— Dher saari khushiyon ke saath ✨';
+}
+applyText();
+if((p.get('name')||'').trim())$('qbox').classList.add('hide');
+$('qTo').oninput=()=>{st.to=$('qTo').value.trim()||'Mere Khaas Dost';applyText()};
+$('qFrom').oninput=()=>{st.from=$('qFrom').value.trim();applyText()};
 
-    function animate() {
-      ctx.fillStyle = 'rgba(9, 6, 26, 0.2)';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+const fx=$('fx'),fc=fx.getContext('2d');let pts=[],fwT=null;
+function rfx(){fx.width=innerWidth;fx.height=innerHeight}rfx();onresize=rfx;
+function burst(x,y,c=32){const cols=['#f5c96a','#ff5d8f','#fff3c4','#7ef2a9'];for(let i=0;i<c;i++){const a=Math.PI*2*i/c,sp=1.5+Math.random()*4;pts.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,l:1,col:cols[i%4]})}}
+(function loop(){fc.clearRect(0,0,fx.width,fx.height);for(let i=pts.length-1;i>=0;i--){let q=pts[i];q.x+=q.vx;q.y+=q.vy;q.vy+=.06;q.l-=.018;if(q.l<=0){pts.splice(i,1);continue}fc.globalAlpha=q.l;fc.fillStyle=q.col;fc.beginPath();fc.arc(q.x,q.y,2.8,0,Math.PI*2);fc.fill()}fc.globalAlpha=1;requestAnimationFrame(loop)})();
 
-      if (Math.random() < 0.04) {
-        launchBurst(Math.random() * canvas.width, Math.random() * canvas.height * 0.5);
-      }
+function go(n){document.querySelectorAll('.stage').forEach(e=>e.classList.remove('active'));$('s'+n).classList.add('active');if(n===2)setTimeout(rhc,50);if(n===4){[523,659,784,1046].forEach((f,i)=>beep(f,.5,'triangle',.07,i*.1));burst(innerWidth*.3,innerHeight*.25,36);burst(innerWidth*.7,innerHeight*.25,36);clearInterval(fwT);fwT=setInterval(()=>burst(50+Math.random()*(innerWidth-100),60+Math.random()*innerHeight*.4,28),1100)}else clearInterval(fwT)}
 
-      particles.forEach((p, idx) => {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += 0.04;
-        p.alpha -= 0.015;
-        ctx.globalAlpha = Math.max(p.alpha, 0);
-        ctx.fillStyle = p.color;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
-        ctx.fill();
-        if (p.alpha <= 0) particles.splice(idx, 1);
-      });
-      ctx.globalAlpha = 1;
-      requestAnimationFrame(animate);
-    }
-    animate();
-  </script>
-</body>
-</html>
+function openEnv(){[523,659,784].forEach((f,i)=>beep(f,.35,'triangle',.06,i*.07));$('envEl').classList.add('open');burst(innerWidth/2,innerHeight/2,26);setTimeout(()=>go(2),900)}
+$('envTrigger').onclick=$('openEnvBtn').onclick=openEnv;
+
+// Heart Drawing
+const hc=$('hc'),hctx=hc.getContext('2d');let strokes=[],cur=null,all=[];
+const CP=[];for(let i=0;i<20;i++){const t=Math.PI*2*i/20,x=16*Math.sin(t)**3,y=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));CP.push({x:.5+x/16*.34,y:.48+y/17*.32})}
+function rhc(){const r=hc.getBoundingClientRect();hc.width=r.width||300;hc.height=r.height||320;drawH()}
+function drawH(){hctx.clearRect(0,0,hc.width,hc.height);hctx.lineCap=hctx.lineJoin='round';for(const s of strokes){if(s.length<2)continue;hctx.strokeStyle='rgba(255,93,143,.55)';hctx.lineWidth=12;hctx.beginPath();hctx.moveTo(s[0].x,s[0].y);s.forEach(q=>hctx.lineTo(q.x,q.y));hctx.stroke();hctx.strokeStyle='#ffe9b0';hctx.lineWidth=4;hctx.stroke()}}
+function score(){if(all.length<10)return 0;const sz=Math.min(hc.width,hc.height)*.78,ox=(hc.width-sz)/2,oy=(hc.height-sz)/2,rad=sz*.18;let hit=0;for(const c of CP)if(all.some(q=>Math.hypot(q.x-(ox+c.x*sz),q.y-(oy+c.y*sz))<=rad))hit++;const pct=Math.min(100,Math.round(hit/CP.length/.65*100));$('hbar').style.width=pct+'%';return pct}
+function unlock(){if(st.unlocked)return;st.unlocked=true;$('hstatus').textContent='Wah! Dil ban gaya! Darvaza khul raha hai... ✨';$('hbar').style.width='100%';[392,494,587,784].forEach((f,i)=>beep(f,.5,'sine',.07,i*.08));$('doorBox').classList.add('open');burst(innerWidth/2,innerHeight/2,38);setTimeout(()=>go(3),1600)}
+hc.onpointerdown=e=>{if(st.unlocked)return;hc.setPointerCapture(e.pointerId);const r=hc.getBoundingClientRect(),q={x:e.clientX-r.left,y:e.clientY-r.top};cur=[q];strokes.push(cur);all.push(q);drawH()};
+hc.onpointermove=e=>{if(!cur||st.unlocked)return;const r=hc.getBoundingClientRect(),q={x:e.clientX-r.left,y:e.clientY-r.top};cur.push(q);all.push(q);drawH();score()};
+hc.onpointerup=()=>{if(!cur)return;cur=null;if(score()>=80)unlock();else $('hstatus').textContent='Thoda aur bada dil banao ❤️'};
+$('clrBtn').onclick=()=>{strokes=[];all=[];drawH();$('hbar').style.width='0%';$('hstatus').textContent='Ungli se ❤️ dil ki outline follow karein'};
+$('skipBtn').onclick=unlock;
+
+// Blow Air (Mic + Hold fallback)
+const CIRC=427.26;
+function setBlow(v){st.bp=Math.max(0,Math.min(100,v));$('bring').style.strokeDashoffset=(CIRC*(1-st.bp/100)).toFixed(1);$('bpct').textContent=Math.round(st.bp)+'%';const f=$('flame'),k=st.bp/100;f.style.transform=`rotate(${Math.sin(Date.now()*.05)*18*(.2+k)}deg) scale(${1-k*.25},${Math.max(.2,1-k*.6)})`;f.style.opacity=Math.max(.15,1-k*.75)}
+function blowDone(){if(st.done)return;st.done=true;clearInterval(st.hold);if(st.mic){st.mic.getTracks().forEach(t=>t.stop());st.mic=null}setBlow(100);$('flame').style.opacity=0;$('bhint').textContent='Shabaash! Diya bujh gaya... 🎉';burst(innerWidth/2,innerHeight/2,45);setTimeout(()=>go(4),850)}
+$('micBtn').onclick=async()=>{
+  if(st.done)return;
+  if(!navigator.mediaDevices?.getUserMedia){toast('Hold button se phoonko 💨');return}
+  try{
+    st.mic=await navigator.mediaDevices.getUserMedia({audio:true});
+    const mctx=new(AudioContext||webkitAudioContext),an=mctx.createAnalyser();an.fftSize=256;
+    mctx.createMediaStreamSource(st.mic).connect(an);const arr=new Uint8Array(an.frequencyBinCount);
+    $('bhint').textContent='Ab mic par jor se phoonk maaro! 💨';
+    const tick=()=>{if(!st.mic||st.done)return;an.getByteFrequencyData(arr);let sum=0;for(let i=0;i<40;i++)sum+=arr[i];if(sum/40>36){setBlow(st.bp+2.6);if(st.bp>=100)return blowDone()}requestAnimationFram
